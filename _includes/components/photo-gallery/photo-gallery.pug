@@ -1,0 +1,13 @@
+section(class="max-w-4xl pt-12" aria-labelledby="photo-gallery-title")
+  if title
+    h2#photo-gallery-title(class="text-xl font-semibold tracking-tight text-ink")= title
+  if description
+    p(class="mt-1.5 text-sm text-muted")= description
+  ul(class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3")
+    each photo in (photos || items || [])
+      li
+        figure(class="overflow-hidden rounded-xl border border-line bg-sidebar")
+          div(class="aspect-4/3 overflow-hidden bg-zinc-100")
+            img(src=photo.src alt=photo.alt loading="lazy" class="h-full w-full object-cover")
+          if photo.caption
+            figcaption(class="px-3 py-2 font-mono text-[11px] text-muted")= photo.caption

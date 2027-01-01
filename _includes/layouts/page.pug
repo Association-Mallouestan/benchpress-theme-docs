@@ -1,0 +1,15 @@
+extends ../base.pug
+
+block content
+  div(class="flex gap-10 px-6 py-10 lg:px-12")
+    article(class="min-w-0 flex-1 max-w-3xl")
+      header(class="mb-8 border-b border-line pb-6")
+        p(class="font-mono text-xs font-medium uppercase tracking-wider text-accent-deep")= eyebrow || "Documentation"
+        h1(class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl")= title || "Page"
+      div(class="docs-prose" data-doc-content)
+        != content
+
+    aside(class="hidden w-52 shrink-0 xl:block")
+      div(class="sticky top-24")
+        p(class="mb-3 text-[11px] font-semibold uppercase tracking-wider text-muted") On this page
+        nav(aria-label="On this page" data-doc-toc)

@@ -1,0 +1,21 @@
+section(class="max-w-4xl border-b border-line pb-12")
+  if eyebrow
+    p(class="mb-4 inline-flex items-center gap-2 rounded-md border border-accent/25 bg-accent-soft px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-accent-deep")= eyebrow
+  h1(class="text-4xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]")
+    = title + " "
+    if emphasis
+      span(class="text-accent")= emphasis
+  if description
+    p(class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg")= description
+  div(class="mt-8 flex flex-wrap items-center gap-3")
+    if buttonLink && buttonText
+      a(
+        href=buttonLink
+        class="inline-flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800"
+      )
+        span= buttonText
+        span(aria-hidden="true") →
+    a(
+      href=helpers.withBase("/r/", site.basePath)
+      class="inline-flex items-center gap-2 rounded-md border border-line bg-sidebar px-4 py-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-accent/40 hover:text-accent-deep"
+    ) $ browse guides

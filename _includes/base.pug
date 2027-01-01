@@ -1,0 +1,120 @@
+- const docsThemeConfig = docsTheme
+- const isExternalUrl = (url) => /^https?:\/\//i.test(url)
+- const navigationHref = (url) => isExternalUrl(url) ? url : helpers.withBase(url, site.basePath)
+doctype html
+html(lang="en" class="scroll-smooth")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    meta(name="theme-color" content="#ffffff")
+    title= title ? `${title} · ${docsThemeConfig.title}` : docsThemeConfig.title
+    link(href=helpers.withBase("/assets/theme/css/style.css", site.basePath) rel="stylesheet")
+    link(href=helpers.withBase("/assets/theme/css/tailwind.css", site.basePath) rel="stylesheet")
+    script(src=helpers.withBase("/assets/theme/js/main.js", site.basePath) defer)
+
+  body(class="min-h-screen bg-canvas text-ink font-sans antialiased selection:bg-accent/15 selection:text-accent-deep")
+    a(
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-xs focus:font-medium focus:text-white"
+    ) Skip to content
+
+    header(class="sticky top-0 z-40 h-14 border-b border-line bg-canvas/90 backdrop-blur-md")
+      div(class="mx-auto flex h-full max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6")
+        div(class="flex items-center gap-3")
+          button(
+            type="button"
+            data-sidebar-toggle
+            aria-expanded="false"
+            aria-controls="docs-sidebar"
+            aria-label="Toggle navigation sidebar"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line text-muted hover:bg-zinc-100 hover:text-ink lg:hidden"
+          )
+            span(aria-hidden="true" class="text-sm font-bold") ≡
+          a(href=helpers.withBase("/", site.basePath) class="flex items-center gap-2.5 text-ink hover:opacity-85")
+            span(class="grid h-7 w-7 place-items-center rounded-md bg-ink font-mono text-xs font-bold text-white")= docsThemeConfig.brand.mark
+            span(class="text-sm font-semibold tracking-tight")= docsThemeConfig.brand.name
+            span(class="rounded-full border border-line bg-sidebar px-2 py-0.5 font-mono text-[11px] font-medium text-muted")= docsThemeConfig.brand.label
+
+        nav(aria-label="Primary" class="hidden md:flex items-center gap-1 text-[13px] font-medium")
+          each item in docsThemeConfig.primaryNavigation
+            - const isExternal = isExternalUrl(item.url)
+            - const isActive = page && page.url && (item.activePrefix ? page.url.startsWith(item.activePrefix) : page.url === item.url)
+            a(
+              href=navigationHref(item.url)
+              target=isExternal ? "_blank" : null
+              rel=isExternal ? "noopener noreferrer" : null
+              class=(isActive ? "rounded-md bg-accent-soft px-3 py-1.5 text-accent-deep" : "rounded-md px-3 py-1.5 text-muted hover:bg-zinc-100 hover:text-ink")
+            )= item.title
+
+        div(class="flex items-center gap-2")
+          a(
+            href=helpers.withBase(docsThemeConfig.callToAction.url, site.basePath)
+            class="inline-flex items-center rounded-md bg-ink px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-800"
+          )= docsThemeConfig.callToAction.title
+
+    div(class="mx-auto flex max-w-[90rem]")
+      aside#docs-sidebar(
+        data-docs-sidebar
+        data-open="false"
+        class="fixed inset-y-14 left-0 z-30 hidden w-64 shrink-0 overflow-y-auto border-r border-line bg-sidebar px-4 py-6 data-[open=true]:block lg:sticky lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)]"
+      )
+        nav(aria-label="Documentation" class="space-y-7 text-[13px]")
+          div
+            p(class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted")= docsThemeConfig.sidebar.title
+            ul(class="space-y-0.5")
+              each item in docsThemeConfig.sidebar.items
+                - const itemHref = navigationHref(item.url)
+                - const isActive = page && page.url === item.url
+                li
+                  a(
+                    href=itemHref
+                    class=(isActive ? "block rounded-md bg-accent-soft px-2.5 py-1.5 font-medium text-accent-deep" : "block rounded-md px-2.5 py-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-ink")
+                  )= item.title
+
+          if collections.articlesFolders && collections.articlesFolders.length
+            div
+              p(class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted") Sections
+              ul(class="space-y-0.5")
+                each folder in collections.articlesFolders
+                  li
+                    a(
+                      href=helpers.withBase(folder.url, site.basePath)
+                      class=(page && page.url === folder.url ? "block rounded-md bg-accent-soft px-2.5 py-1.5 font-medium text-accent-deep" : "block rounded-md px-2.5 py-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-ink")
+                    )= folder.metadata && folder.metadata.title ? folder.metadata.title : folder.name
+
+          if collections.articles && collections.articles.length
+            div
+              p(class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted") Reference
+              ul(class="space-y-0.5")
+                each doc in collections.articles.slice(0, 12)
+                  - const docTitle = doc.data.title || doc.fileSlug.replace(/-/g, " ")
+                  - const docUrl = doc.data["external-url"] || helpers.withBase(doc.url, site.basePath)
+                  - const isExternal = Boolean(doc.data["external-url"])
+                  li
+                    a(
+                      href=docUrl
+                      target=isExternal ? "_blank" : null
+                      rel=isExternal ? "noopener noreferrer" : null
+                      class=(page && page.url === doc.url ? "block rounded-md bg-accent-soft px-2.5 py-1.5 font-medium text-accent-deep" : "block truncate rounded-md px-2.5 py-1.5 text-zinc-600 hover:bg-zinc-100 hover:text-ink")
+                    )= docTitle
+
+          if collections.articlesTags && collections.articlesTags.length
+            div
+              p(class="mb-2 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted") Topics
+              div(class="flex flex-wrap gap-1.5 px-2")
+                each tag in collections.articlesTags
+                  a(
+                    href=helpers.withBase(tag.url, site.basePath)
+                    class=(page && page.url === tag.url ? "rounded-md border border-accent/30 bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-deep" : "rounded-md border border-line bg-surface px-2 py-0.5 text-[11px] text-muted hover:border-zinc-300 hover:text-ink")
+                  )= tag.name
+
+      main#main-content(class="min-w-0 flex-1")
+        block content
+          != content
+
+        footer(class="mt-20 border-t border-line px-6 py-8 lg:px-12")
+          div(class="flex flex-col gap-3 text-xs text-muted sm:flex-row sm:items-center sm:justify-between")
+            span © #{new Date().getFullYear()} #{docsThemeConfig.footerText}
+            div(class="flex items-center gap-4")
+              each item in docsThemeConfig.footerNavigation
+                a(href=navigationHref(item.url) class="hover:text-ink")= item.title

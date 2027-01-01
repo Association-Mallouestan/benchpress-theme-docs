@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@source "../**/*.{pug,md,html,js,mjs}";
+@source "../../../components/**/*.{pug,md,html,js,mjs}";
+@source "../../../content/**/*.{md,html}";
+
+@theme {
+  --color-canvas: var(--docs-bg);
+  --color-sidebar: var(--docs-sidebar);
+  --color-surface: var(--docs-surface);
+  --color-ink: var(--docs-ink);
+  --color-muted: var(--docs-muted);
+  --color-line: var(--docs-line);
+  --color-accent: var(--docs-accent);
+  --color-accent-deep: var(--docs-accent-deep);
+  --color-accent-soft: var(--docs-accent-soft);
+  --font-sans: var(--docs-sans);
+  --font-mono: var(--docs-mono);
+}

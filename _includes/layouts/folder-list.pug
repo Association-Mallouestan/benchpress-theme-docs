@@ -1,0 +1,24 @@
+extends ../base.pug
+
+block content
+  - const resources = folderPage.resources || []
+  div(class="max-w-4xl px-6 py-10 lg:px-12")
+    header(class="mb-8 border-b border-line pb-6")
+      p(class="font-mono text-xs font-medium uppercase tracking-wider text-accent-deep") Section
+      h1(class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl")= folderPage.metadata && folderPage.metadata.title ? folderPage.metadata.title : folderPage.name
+      if folderPage.metadata && folderPage.metadata.description
+        p(class="mt-2 text-sm text-muted")= folderPage.metadata.description
+      p(class="mt-2 text-sm text-muted")= `${resources.length} ${resources.length === 1 ? "document" : "documents"} in this section.`
+
+    if resources.length
+      ol(class="space-y-2.5")
+        each resource, index in resources
+          - const resourceTitle = resource.data.title || resource.fileSlug.replace(/-/g, " ")
+          - const resourceUrl = resource.data["external-url"] || helpers.withBase(resource.url, site.basePath)
+          li
+            a(href=resourceUrl class="group flex items-center gap-4 rounded-xl border border-line bg-surface px-5 py-4 transition-colors hover:border-accent/50")
+              span(class="font-mono text-xs font-medium text-muted")= String(index + 1).padStart(2, "0")
+              span(class="flex-1 text-sm font-semibold text-ink group-hover:text-accent-deep")= resourceTitle
+              span(aria-hidden="true" class="text-xs text-muted group-hover:text-accent-deep") →
+    else
+      p(class="text-sm text-muted") No documents in this section yet.

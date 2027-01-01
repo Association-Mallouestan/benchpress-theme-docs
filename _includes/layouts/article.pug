@@ -1,0 +1,78 @@
+extends ../base.pug
+
+block content
+  - const articleTitle = title || page.fileSlug.replace(/-/g, " ")
+  - const published = date ? new Date(date) : null
+  - const tagHue = tagData.find((tag) => Number.isFinite(tag.metadata.hue))?.metadata.hue
+  div(
+    class=["flex gap-10 px-6 py-10 lg:px-12", tagHue !== undefined ? "has-tag-hue" : null]
+    style=tagHue !== undefined ? `--tag-hue: ${tagHue}` : null
+  )
+    article(class="min-w-0 flex-1 max-w-3xl")
+      nav(aria-label="Breadcrumb" class="mb-5 flex items-center gap-2 text-xs text-muted")
+        a(href=helpers.withBase("/r/", site.basePath) class="hover:text-ink") Guides
+        span(aria-hidden="true") /
+        span(class="truncate text-ink")= articleTitle
+
+      header(class="mb-8 border-b border-line pb-6")
+        p(class="font-mono text-xs font-medium uppercase tracking-wider text-accent-deep") Guide
+        h1(class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl")= articleTitle
+        div(class="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted")
+          if author
+            span(class="font-medium text-ink")= author
+          if published
+            span(aria-hidden="true") ·
+            time(datetime=published.toISOString().slice(0, 10))= published.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+          if tagLinks.length
+            div(class="flex flex-wrap gap-1.5")
+              each tag in tagLinks
+                a(
+                  href=helpers.withBase(tag.url, site.basePath)
+                  class="rounded border border-line bg-sidebar px-2 py-0.5 font-mono text-[11px] text-muted hover:border-accent/40 hover:text-accent-deep"
+                )= tag.name
+
+      - const coverPicture = locals["cover-picture"]
+      if coverPicture
+        figure(class="mb-8")
+          img(
+            src=coverPicture
+            alt=articleTitle
+            class="w-full rounded-xl border border-line object-cover"
+          )
+
+      div(class="docs-prose" data-doc-content)
+        != content
+
+      if folderData.length
+        div(class="mt-12 space-y-6 border-t border-line pt-8")
+          each folder in folderData
+            section(class="rounded-xl border border-line bg-sidebar p-5")
+              div(class="flex items-center justify-between gap-2")
+                h2(class="text-sm font-semibold text-ink")= `Section: ${(folder.metadata && folder.metadata[folder.name] && folder.metadata[folder.name].title) || folder.name}`
+                span(class="font-mono text-[11px] text-muted")= `${folder.count} docs`
+              div(class="mt-4 grid gap-3 sm:grid-cols-2")
+                if folder.previous
+                  a(
+                    href=folder.previous.data["external-url"] || helpers.withBase(folder.previous.url, site.basePath)
+                    target=folder.previous.data["external-url"] ? "_blank" : null
+                    rel=folder.previous.data["external-url"] ? "noopener noreferrer" : null
+                    class="rounded-lg border border-line bg-surface p-3.5 transition-colors hover:border-accent/50"
+                  )
+                    span(class="block text-[11px] font-medium uppercase tracking-wider text-muted") ← Previous
+                    span(class="mt-1 block truncate text-sm font-semibold text-ink")= folder.previous.data.title || folder.previous.fileSlug.replace(/-/g, " ")
+                else
+                  div
+                if folder.next
+                  a(
+                    href=folder.next.data["external-url"] || helpers.withBase(folder.next.url, site.basePath)
+                    target=folder.next.data["external-url"] ? "_blank" : null
+                    rel=folder.next.data["external-url"] ? "noopener noreferrer" : null
+                    class="rounded-lg border border-line bg-surface p-3.5 text-right transition-colors hover:border-accent/50"
+                  )
+                    span(class="block text-[11px] font-medium uppercase tracking-wider text-muted") Next →
+                    span(class="mt-1 block truncate text-sm font-semibold text-ink")= folder.next.data.title || folder.next.fileSlug.replace(/-/g, " ")
+
+    aside(class="hidden w-52 shrink-0 xl:block")
+      div(class="sticky top-24")
+        p(class="mb-3 text-[11px] font-semibold uppercase tracking-wider text-muted") On this page
+        nav(aria-label="On this page" data-doc-toc)

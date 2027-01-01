@@ -1,0 +1,29 @@
+extends ../base.pug
+
+block content
+  - const events = pagination.items || []
+  - const pastEventsPage = page.url.startsWith("/events/past")
+  - const formatDate = (value) => value ? new Date(value + "T00:00:00") : null
+  div(class="max-w-4xl px-6 py-10 lg:px-12")
+    header(class="mb-8 flex flex-col gap-4 border-b border-line pb-6 sm:flex-row sm:items-end sm:justify-between")
+      div
+        p(class="font-mono text-xs font-medium uppercase tracking-wider text-accent-deep") Schedule
+        h1(class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl")= pastEventsPage ? "Past events" : "Upcoming events"
+      a(
+        href=helpers.withBase(pastEventsPage ? "/events/" : "/events/past/", site.basePath)
+        class="inline-flex items-center rounded-md border border-line bg-sidebar px-3 py-1.5 text-xs font-medium text-ink hover:border-accent/40 hover:text-accent-deep"
+      )= pastEventsPage ? "Upcoming →" : "Past archive →"
+
+    if events.length
+      ol(class="relative space-y-6 border-l border-line pl-6")
+        each event in events
+          - const eventTitle = event.data.title || event.fileSlug.replace(/-/g, " ")
+          - const start = formatDate(event.data.startDate)
+          li(class="relative")
+            span(aria-hidden="true" class="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-canvas")
+            a(href=helpers.withBase(event.url, site.basePath) class="group block rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent/50")
+              if start
+                time(datetime=event.data.startDate class="font-mono text-xs font-medium text-accent-deep")= start.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+              h2(class="mt-1.5 text-base font-semibold text-ink group-hover:text-accent-deep")= eventTitle
+    else
+      p(class="rounded-xl border border-dashed border-line p-8 text-center text-sm text-muted")= pastEventsPage ? "No past events." : "No upcoming events scheduled."
