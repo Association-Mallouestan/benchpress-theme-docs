@@ -1,13 +1,13 @@
 extends ../base.pug
 
 block content
-  - const resources = folderPage.resources || []
+  - const resources = groupPage.items || []
   div(class="max-w-4xl px-6 py-10 lg:px-12")
     header(class="mb-8 border-b border-line pb-6")
       p(class="font-mono text-xs font-medium uppercase tracking-wider text-accent-deep") Section
-      h1(class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl")= folderPage.metadata && folderPage.metadata.title ? folderPage.metadata.title : folderPage.name
-      if folderPage.metadata && folderPage.metadata.description
-        p(class="mt-2 text-sm text-muted")= folderPage.metadata.description
+      h1(class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl")= groupPage.metadata && groupPage.metadata.title ? groupPage.metadata.title : groupPage.name
+      if groupPage.metadata && groupPage.metadata.description
+        p(class="mt-2 text-sm text-muted")= groupPage.metadata.description
       p(class="mt-2 text-sm text-muted")= `${resources.length} ${resources.length === 1 ? "document" : "documents"} in this section.`
 
     if resources.length

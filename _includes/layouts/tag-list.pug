@@ -1,16 +1,16 @@
 extends ../base.pug
 
 block content
-  - const articles = tagPage.articles || []
-  - const tagHue = tagPage.metadata.hue
+  - const articles = groupPage.items || []
+  - const tagHue = groupPage.metadata.hue
   div(
     class=["max-w-4xl px-6 py-10 lg:px-12", tagHue !== undefined ? "has-tag-hue" : null]
     style=tagHue !== undefined ? `--tag-hue: ${tagHue}` : null
   )
     header(class="mb-8 border-b border-line pb-6")
       p(class="font-mono text-xs font-medium uppercase tracking-wider text-accent-deep") Topic
-      h1(class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl")= tagPage.name
-      p(class="mt-2 text-sm text-muted")= tagPage.metadata.description || "Documents tagged with this topic."
+      h1(class="mt-2 text-3xl font-bold tracking-tight text-ink sm:text-4xl")= groupPage.name
+      p(class="mt-2 text-sm text-muted")= groupPage.metadata.description || "Documents tagged with this topic."
 
     if articles.length
       div(class="grid gap-4 sm:grid-cols-2")

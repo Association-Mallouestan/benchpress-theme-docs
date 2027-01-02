@@ -3,6 +3,8 @@ extends ../base.pug
 block content
   - const articleTitle = title || page.fileSlug.replace(/-/g, " ")
   - const published = date ? new Date(date) : null
+  - const tagData = (groupData && groupData.tags) || []
+  - const folderData = (groupData && groupData.folders) || []
   - const tagHue = tagData.find((tag) => Number.isFinite(tag.metadata.hue))?.metadata.hue
   div(
     class=["flex gap-10 px-6 py-10 lg:px-12", tagHue !== undefined ? "has-tag-hue" : null]
@@ -23,9 +25,9 @@ block content
           if published
             span(aria-hidden="true") ·
             time(datetime=published.toISOString().slice(0, 10))= published.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
-          if tagLinks.length
+          if tagData.length
             div(class="flex flex-wrap gap-1.5")
-              each tag in tagLinks
+              each tag in tagData
                 a(
                   href=helpers.withBase(tag.url, site.basePath)
                   class="rounded border border-line bg-sidebar px-2 py-0.5 font-mono text-[11px] text-muted hover:border-accent/40 hover:text-accent-deep"
@@ -48,7 +50,7 @@ block content
           each folder in folderData
             section(class="rounded-xl border border-line bg-sidebar p-5")
               div(class="flex items-center justify-between gap-2")
-                h2(class="text-sm font-semibold text-ink")= `Section: ${(folder.metadata && folder.metadata[folder.name] && folder.metadata[folder.name].title) || folder.name}`
+                h2(class="text-sm font-semibold text-ink")= `Section: ${(folder.metadata && folder.metadata.title) || folder.name}`
                 span(class="font-mono text-[11px] text-muted")= `${folder.count} docs`
               div(class="mt-4 grid gap-3 sm:grid-cols-2")
                 if folder.previous

@@ -41,4 +41,4 @@ guideDescription: Guides and reference material.
 defaultAuthor: Example documentation
 ```
 
-Optional navigation `activePrefix` values control when a link is highlighted. Use absolute HTTP(S) URLs for external links. Article folder sections are generated from Benchpress's `folderListing` collection and use each folder's metadata title when available.
+Optional navigation `activePrefix` values control when a link is highlighted. Use absolute HTTP(S) URLs for external links. Article folder sections are generated from Benchpress's `groupBy.folders` collection and use each folder's metadata title when available.
